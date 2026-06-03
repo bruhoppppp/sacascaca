@@ -53,6 +53,78 @@ Once the repo is set up, **just push to the main branch**, Vercel will deploy an
 
 You can also deploy manually by following the [Restate + Vercel documentation](https://docs.restate.dev/services/deploy/vercel).
 
+## 🖥️ Running as a 24/7 Service
+
+You can run the Restate service as a standalone long-running process instead of deploying to Vercel.
+
+### Quick Start (Development)
+
+```bash
+npm install
+npm run server:dev
+```
+
+### Build & Run (Production)
+
+```bash
+npm run server:build
+npm run server:start
+```
+
+The service listens on port `9080` by default. Set the `PORT` environment variable to change it.
+
+### Docker
+
+Build and run the service in a container:
+
+```bash
+docker build -t restate-greeter .
+docker run -p 9080:9080 restate-greeter
+```
+
+Or use `docker-compose` to run both the Restate server and your service together:
+
+```bash
+docker compose up -d
+```
+
+This starts:
+- **Restate server** on ports `8080` (ingress) and `9070` (admin)
+- **Greeter service** on port `9080`
+
+Then register the service with Restate:
+```bash
+curl -X POST http://localhost:9070/deployments -H 'content-type: application/json' \
+  -d '{"uri": "http://greeter-service:9080"}'
+```
+
+### systemd (Linux Service)
+
+To run as a systemd service on a Linux server:
+
+```bash
+# Build the project
+npm run server:build
+
+# Copy files to /opt/restate-service
+sudo mkdir -p /opt/restate-service
+sudo cp -r dist node_modules package.json /opt/restate-service/
+
+# Create a service user
+sudo useradd -r -s /bin/false restate
+
+# Install the service
+sudo cp restate-service.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now restate-service
+```
+
+Check the service status:
+```bash
+sudo systemctl status restate-service
+sudo journalctl -u restate-service -f
+```
+
 ## 🎮 Test Your Service
 
 Once deployed, you can test your service using the [Restate Playground](https://cloud.restate.dev/to/overview?servicePlayground=Greeter#/operations/greet).
