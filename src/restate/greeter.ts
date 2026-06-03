@@ -4,7 +4,7 @@ import { sendNotification, sendReminder } from "@/restate/utils";
 import { z } from "zod";
 
 const Greeting = z.object({
-  name: z.string(),
+  name: z.string().min(1).max(200),
 });
 
 const GreetingResponse = z.object({
