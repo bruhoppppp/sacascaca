@@ -5,7 +5,10 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
-    "start": "next start"
+    "start": "next start",
+    "server:build": "tsc -p tsconfig.server.json && tsc-alias -p tsconfig.server.json",
+    "server:start": "node dist/server.js",
+    "server:dev": "tsx src/server.ts"
   },
   "dependencies": {
     "@restatedev/restate-sdk": "^1.14.4",
@@ -15,6 +18,8 @@
   "devDependencies": {
     "@types/node": "^20",
     "@types/react": "^19",
+    "tsx": "^4.19",
+    "tsc-alias": "^1.8",
     "typescript": "^5"
   }
 }
