@@ -1,20 +1,19 @@
 // You can remove this file.
 // It's only purpose is providing stubs for the template.
 
-export function sendNotification(greetingId: string, name: string) {
-  if (Math.random() < 0.7 && name == "Alice") {
-    // 70% chance of failure
-    console.error(`[👻 SIMULATED] Failed to send notification: ${greetingId} - ${name}`);
-    throw new Error(`[👻 SIMULATED] Failed to send notification ${greetingId} - ${name}`);
-  }
-  console.log(`Notification sent: ${greetingId} - ${name}`);
+const FAILURE_RATE = 0.7;
+const FAILURE_TARGET = "Alice";
+
+function createSimulatedSender(actionName: string) {
+  return (greetingId: string, name: string) => {
+    if (Math.random() < FAILURE_RATE && name === FAILURE_TARGET) {
+      const msg = `[👻 SIMULATED] Failed to send ${actionName}: ${greetingId} - ${name}`;
+      console.error(msg);
+      throw new Error(msg);
+    }
+    console.log(`${actionName} sent: ${greetingId} - ${name}`);
+  };
 }
 
-export function sendReminder(greetingId: string, name: string) {
-  if (Math.random() < 0.7 && name == "Alice") {
-    // 70% chance of failure
-    console.error(`[👻 SIMULATED] Failed to send reminder: ${greetingId}`);
-    throw new Error(`[👻 SIMULATED] Failed to send reminder: ${greetingId}`);
-  }
-  console.log(`Reminder sent: ${greetingId}`);
-}
+export const sendNotification = createSimulatedSender("notification");
+export const sendReminder = createSimulatedSender("reminder");
