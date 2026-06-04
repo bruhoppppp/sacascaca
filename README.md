@@ -16,6 +16,19 @@ Install dependencies:
 npm install
 ```
 
+Run the whole local stack in one terminal:
+```bash
+npm run service
+```
+
+This starts both:
+- the local Restate server (`npx @restatedev/restate-server`)
+- the Next.js service (`npm run dev`)
+
+The runner also registers `http://localhost:3000/restate` with the local Restate server and restarts either process if it stops. Keep this terminal open to keep the service available locally.
+
+On Windows, run this command from WSL, Docker, or a Linux/macOS host for the local Restate server. The Restate npm server package does not ship a Windows binary, so the runner starts Next.js only on native Windows and prints a Restate setup warning.
+
 Launch the local Restate server:
 ```bash
 npx @restatedev/restate-server
@@ -32,6 +45,35 @@ npx @restatedev/restate dep add --use-http1.1 http://localhost:3000/restate
 ```
 
 Iterate! 🔧
+
+## 24/7 Service Options
+
+### Terminal mode
+
+Use this when you want the service running from a machine you control:
+```bash
+npm run service
+```
+
+Terminal mode is only 24/7 while that machine and terminal stay online. For a production-like terminal runner:
+```bash
+npm run build
+npm run service:prod
+```
+
+Set `RESTATE_SERVICE_URL` if the service is not on `http://localhost:3000/restate`:
+```bash
+RESTATE_SERVICE_URL=http://localhost:3000/restate npm run service
+```
+
+PowerShell:
+```powershell
+$env:RESTATE_SERVICE_URL = "http://localhost:3000/restate"; npm run service
+```
+
+### Hosted mode
+
+Use Vercel + Restate Cloud for an actual always-on hosted service. Vercel serves the `/restate` endpoint, and the GitHub Actions workflow in this repo registers each promoted Vercel deployment with Restate Cloud.
 
 ## 🚀 Deploy
 
