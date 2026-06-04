@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
+    "service": "node scripts/service-terminal.mjs",
+    "service:prod": "node scripts/service-terminal.mjs --next=start",
     "build": "next build --turbopack",
     "start": "next start"
   },
