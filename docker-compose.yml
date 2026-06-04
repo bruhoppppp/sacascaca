@@ -1,0 +1,20 @@
+services:
+  restate-server:
+    image: docker.io/restatedev/restate:latest
+    ports:
+      - "8080:8080"   # Ingress
+      - "9070:9070"   # Admin API
+    volumes:
+      - restate-data:/target/restate-data
+
+  service:
+    build: .
+    ports:
+      - "9080:9080"
+    environment:
+      - PORT=9080
+    depends_on:
+      - restate-server
+
+volumes:
+  restate-data:

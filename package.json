@@ -5,7 +5,11 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
-    "start": "next start"
+    "start": "next start",
+    "serve": "tsx src/server.ts",
+    "cli": "tsx src/cli.ts",
+    "build:server": "esbuild src/server.ts --bundle --platform=node --target=node20 --outfile=dist/server.js --packages=external",
+    "build:cli": "esbuild src/cli.ts --bundle --platform=node --target=node20 --outfile=dist/cli.js --packages=external"
   },
   "dependencies": {
     "@restatedev/restate-sdk": "^1.14.4",
@@ -15,6 +19,8 @@
   "devDependencies": {
     "@types/node": "^20",
     "@types/react": "^19",
+    "esbuild": "^0.28.0",
+    "tsx": "^4.22.4",
     "typescript": "^5"
   }
 }
